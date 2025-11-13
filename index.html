@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+
+  <div class="input_div">
+    <input type="search" id="search"
+    placeholder="search here....."  onkeyup="searchcar()"><button>search</button>
+  </div>
+
+
+  <div class="hero">
+
+    <div class="itms" id="card1">
+    <div class="deatils">
+      <h5>
+       NAME: <span id="name1"></span>
+        <hr>
+         MODEL:<span id="model1"></span><hr>
+         PRICE: <span id="price1"></span><hr>
+        COLOR:  <span id="color1"></span><hr>
+      </h5> </div> <div class="img" >
+        <img src="Fortuner_ toyota-_PNG.png" id="img1">
+      </div> </div>
+
+       <div class="itms" id="card2">
+ <div class="deatils">
+   <h5>
+    NAME: <span id="name2"></span>
+     <hr>
+      MODEL:<span id="model2"></span><hr>
+      PRICE: <span id="price2"></span><hr>
+     COLOR:  <span id="color2"></span><hr>
+   </h5> </div> <div class="img" >
+     <img src="Fortuner_ toyota-_PNG.png" id="img2">
+   </div> </div>
+
+
+
+
+    <div class="itms" id="card3">
+ <div class="deatils">
+   <h5>
+    NAME: <span id="name3"></span>
+     <hr>
+      MODEL:<span id="model3"></span><hr>
+      PRICE: <span id="price3"></span><hr>
+     COLOR:  <span id="color3"></span><hr>
+   </h5> </div> <div class="img" >
+     <img src="Fortuner_ toyota-_PNG.png" id="img3">
+   </div> </div>
+
+
+
+
+    <div class="itms" id="card4">
+    <div class="deatils">
+   <h5>
+    NAME: <span id="name4"></span>
+     <hr>
+      MODEL:<span id="model4"></span><hr>
+      PRICE: <span id="price4"></span><hr>
+     COLOR:  <span id="color4"></span><hr>
+   </h5> </div> <div class="img">
+     <img src="Fortuner_ toyota-_PNG.png" id="img4">
+   </div> </div>
+
+
+
+    <div class="itms" id="card5">
+ <div class="deatils">
+<h5>
+ NAME: <span id="name5"></span>
+  <hr>
+   MODEL:<span id="model5"></span><hr>
+   PRICE: <span id="price5"></span><hr>
+  COLOR:  <span id="color5"></span><hr>
+</h5> </div> <div class="img">
+  <img src="Fortuner_ toyota-_PNG.png" id="img5">
+</div> </div>
+
+
+
+
+ <div class="itms" id="card6">
+ <div class="deatils">
+<h5>
+ NAME: <span id="name6"></span>
+  <hr>
+   MODEL:<span id="model6"></span><hr>
+   PRICE: <span id="price6"></span><hr>
+  COLOR:  <span id="color6"></span><hr>
+</h5> </div> <div class="img">
+  <img src="" id="img6">
+</div> </div>
+
+
+  </div>
+
+
+
+  <script>
+    
+    function Car(name,model, price,color,imgs) {
+
+      this.name = name;
+      this.model = model;
+      this.price = price;
+      this.color = color;
+      this.imgs = imgs;}
+
+      var cars = [
+        
+           new Car("Fortunertoyata", "2025", '$4000',"Navy_blue", "Fortuner_ toyota-_PNG.png"),
+
+           new Car("CheryTiggo 8P ", "2025", '$3800',"white", "2025 Chery Tiggo 8 Pro.jpg"),
+
+           new Car("honda civic", "2025", '$3300',"white", "honda civic.jpg"),
+
+           new Car("jaecco", "2025", '$3500',"white", "jaecco.jpg"),
+
+           new Car("alto", "2025", '$3100',"white", "alto.jpg"),
+
+           new Car("Suzuki_Cultus", "2025", '$2700',"blue", "Suzuki_Cultus_-_PNG.png"),
+        
+      ];
+
+      for (i = 0; i < cars.length; i++) {
+        document.getElementById(`name${i + 1}`).innerText = cars[i].name;
+        document.getElementById(`model${i + 1}`).innerText = cars[i].model;
+        document.getElementById(`price${i + 1}`).innerText = cars[i].price;
+        document.getElementById(`color${i + 1}`).innerText = cars[i].color;
+        document.getElementById(`img${i + 1}`).src = cars[i].imgs;
+
+
+      }
+
+      function searchcar(){
+        var input = document.getElementById("search").value.toLowerCase();
+
+        for (i = 0; i < cars.length; i++) {
+          var cards = document.getElementById(`card${i + 1}`);
+          console.log(cards)
+          var carname = cars[i].name.toLowerCase();
+          if(carname.includes(input)){
+            cards.style.display = "flex"
+          } else {
+                        cards.style.display = "none";
+
+
+          }
+        }
+
+      }
+
+    
+  </script>
+</body>
+</html>
